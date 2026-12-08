@@ -1,0 +1,18 @@
+digraph G {
+
+graph [bgcolor="#F3F7FD", pad=0.25, nodesep=0.58, ranksep=0.48, fontname="DejaVu Sans", fontsize=24, labelloc=t, fontcolor="#102342"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=15, color="#B5CAE8", fillcolor=white, fontcolor="#102342", margin="0.22,0.12", penwidth=1.5];
+edge [fontname="DejaVu Sans", color="#3D5A80", fontcolor="#233B60", fontsize=12, arrowsize=0.8, penwidth=1.4];
+
+label="Проверка обновления и откат";
+base [label="Фиксируем работающую версию"];
+test [label="Запускаем кандидата в тестовой среде"];
+check [label="Сценарий работает?",shape=diamond,fillcolor="#E9F0FF"];
+keep [label="Продолжаем наблюдение",fillcolor="#E6F6EF"];
+stop [label="Останавливаем выпуск и выбираем\nсовместимый откат или исправление",fillcolor="#FFF1E2"];
+again [label="Проверяем рабочий сценарий ещё раз"];
+base -> test -> check;
+check -> keep [label="Да"];
+check -> stop [label="Нет"];
+stop -> again;
+}

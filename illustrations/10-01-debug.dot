@@ -1,0 +1,14 @@
+digraph G {
+
+graph [bgcolor="#F3F7FD", pad=0.25, nodesep=0.58, ranksep=0.48, fontname="DejaVu Sans", fontsize=24, labelloc=t, fontcolor="#102342"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=15, color="#B5CAE8", fillcolor=white, fontcolor="#102342", margin="0.22,0.12", penwidth=1.5];
+edge [fontname="DejaVu Sans", color="#3D5A80", fontcolor="#233B60", fontsize=12, arrowsize=0.8, penwidth=1.4];
+label="Порядок поиска ошибки";
+n0 [label="Воспроизводим сбой",fillcolor="#E9F0FF"];
+n1 [label="Упрощаем пример",fillcolor="white"];
+n2 [label="Выдвигаем одну гипотезу",fillcolor="white"];
+n3 [label="Проверяем её",fillcolor="white"];
+n4 [label="Исправляем ошибку",fillcolor="white"];
+n5 [label="Повторяем исходный и соседние тесты",fillcolor="#E6F6EF"];
+n0 -> n1 -> n2 -> n3 -> n4 -> n5;
+}

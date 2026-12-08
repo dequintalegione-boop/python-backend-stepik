@@ -1,0 +1,18 @@
+digraph G {
+
+graph [bgcolor="#F3F7FD", pad=0.25, nodesep=0.58, ranksep=0.48, fontname="DejaVu Sans", fontsize=24, labelloc=t, fontcolor="#102342"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=15, color="#B5CAE8", fillcolor=white, fontcolor="#102342", margin="0.22,0.12", penwidth=1.5];
+edge [fontname="DejaVu Sans", color="#3D5A80", fontcolor="#233B60", fontsize=12, arrowsize=0.8, penwidth=1.4];
+
+label="Запуск API и базы в Docker Compose";
+dir [label="Одна конфигурация compose.yaml"];
+db [label="db: PostgreSQL\nВнутренний порт 5432",fillcolor="#E9F0FF"];
+api [label="api: FastAPI\nВнутренний порт 8000",fillcolor="#E6F6EF"];
+browser [label="Браузер хоста\n127.0.0.1:8000"];
+disk [label="Именованный том pgdata"];
+dir -> db [label="1. Запуск"];
+db -> api [label="2. После healthcheck"];
+browser -> api [label="HTTP"];
+api -> db [label="SQL",constraint=false];
+db -> disk [label="Сохраняет данные"];
+}

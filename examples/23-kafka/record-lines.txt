@@ -1,0 +1,2 @@
+B42:{"event_id":"evt-105","type":"booking.confirmed"}
+B42:{"event_id":"evt-106","type":"booking.cancelled"}

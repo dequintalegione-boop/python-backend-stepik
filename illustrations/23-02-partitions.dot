@@ -1,0 +1,14 @@
+digraph G {
+
+graph [bgcolor="#F3F7FD", pad=0.25, nodesep=0.58, ranksep=0.48, fontname="DejaVu Sans", fontsize=24, labelloc=t, fontcolor="#102342"];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=15, color="#B5CAE8", fillcolor=white, fontcolor="#102342", margin="0.22,0.12", penwidth=1.5];
+edge [fontname="DejaVu Sans", color="#3D5A80", fontcolor="#233B60", fontsize=12, arrowsize=0.8, penwidth=1.4];
+
+label="Два события одной брони в одной партиции";
+k [label="Ключ обоих событий: B42"];
+p0 [label="Партиция 0\nОтдельная последовательность",fillcolor="#E9F0FF"];
+p1 [label="Партиция 1\nOffset 0: подтверждение\nOffset 1: отмена",fillcolor="#E6F6EF"];
+k -> p1 [label="Обычный выбор по ключу"];
+{rank=same; p0; p1;}
+p0 -> p1 [style=invis];
+}

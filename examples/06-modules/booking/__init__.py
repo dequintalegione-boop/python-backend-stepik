@@ -1,0 +1,1 @@
+"""Course example package."""

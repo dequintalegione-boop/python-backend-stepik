@@ -1,0 +1,8 @@
+# В интерактивном redis-cli на своём локальном Redis:
+PING
+SET schedule:Y01 '{"free":2}' EX 60
+GET schedule:Y01
+TTL schedule:Y01
+DEL schedule:Y01
+TTL schedule:Y01
+# После удаления TTL возвращает -2. GET не продлевает срок.
